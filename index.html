@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Día de la Primavera y la Juventud! - Jokabel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffeb3b 0%, #81c784 50%, #4fc3f7 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            color: #2e7d32;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .spring-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .sun {
+            position: absolute;
+            top: 5%;
+            right: 5%;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #ffeb3b, #ffc107);
+            border-radius: 50%;
+            box-shadow: 0 0 30px #ffeb3b;
+            animation: sun-glow 4s infinite alternate;
+        }
+        
+        @keyframes sun-glow {
+            0% { transform: scale(1); box-shadow: 0 0 30px #ffeb3b; }
+            100% { transform: scale(1.1); box-shadow: 0 0 50px #ffeb3b; }
+        }
+        
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 50px;
+            opacity: 0.8;
+            animation: cloud-move 30s infinite linear;
+        }
+        
+        .cloud-1 {
+            width: 80px;
+            height: 30px;
+            top: 15%;
+            left: -100px;
+            animation-duration: 40s;
+        }
+        
+        .cloud-2 {
+            width: 100px;
+            height: 35px;
+            top: 25%;
+            left: -120px;
+            animation-duration: 50s;
+        }
+        
+        @keyframes cloud-move {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 200px)); }
+        }
+        
+        .horizontal-container {
+            display: flex;
+            flex-direction: column;
+            max-width: 100%;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .left-panel {
+            padding: 25px 20px;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .right-panel {
+            padding: 25px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.7);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #f06292;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            line-height: 1.2;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #388e3c;
+            margin-bottom: 5px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        
+        .date {
+            font-size: 1rem;
+            color: #f57c00;
+            font-style: italic;
+        }
+        
+        .message-container {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #81c784;
+        }
+        
+        .message {
+            font-size: 1rem;
+            line-height: 1.6;
+            text-align: justify;
+            color: #33691e;
+        }
+        
+        .signature {
+            text-align: right;
+            margin-top: 15px;
+            font-style: italic;
+            font-weight: bold;
+            color: #f06292;
+            font-size: 1.2rem;
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .spring-elements {
+            display: flex;
+            justify-content: space-around;
+            margin: 15px 0;
+        }
+        
+        .spring-element {
+            text-align: center;
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .bee, .butterfly {
+            display: none; /* Ocultamos en móviles para mejorar rendimiento */
+        }
+        
+        .flower-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .flower-item {
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            padding: 15px;
+            border-radius: 15px;
+            background: linear-gradient(to bottom, #f8bbd0, #f48fb1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .flower-item:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        .flower-icon {
+            font-size: 35px;
+            color: #fff;
+            flex-shrink: 0;
+        }
+        
+        .flower-name {
+            font-weight: 600;
+            color: #fff;
+            font-size: 1.1rem;
+            text-align: left;
+        }
+        
+        .special-flower-display {
+            text-align: center;
+            margin: 15px 0;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            padding: 15px;
+            border: 2px dashed #81c784;
+        }
+        
+        .flower-bouquet {
+            font-size: 40px;
+            margin-bottom: 10px;
+            animation: pulse 2s infinite;
+            line-height: 1.2;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .bouquet-message {
+            font-size: 1rem;
+            color: #33691e;
+            width: 100%;
+            margin: 0 auto;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+        
+        .default-message {
+            font-size: 1rem;
+            color: #666;
+            font-style: italic;
+            text-align: center;
+        }
+        
+        .interactive-section {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        button {
+            background: linear-gradient(to right, #81c784, #4caf50);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            font-weight: 600;
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        button:hover {
+            background: linear-gradient(to right, #66bb6a, #388e3c);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .hidden-message {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(129, 199, 132, 0.2);
+            border-radius: 10px;
+            animation: fadeIn 1s;
+            border: 2px dashed #81c784;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #2e7d32;
+            font-size: 0.85rem;
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            line-height: 1.4;
+        }
+        
+        .spring-quote {
+            text-align: center;
+            font-style: italic;
+            margin: 15px 0;
+            padding: 15px;
+            background: rgba(255, 245, 157, 0.5);
+            border-radius: 10px;
+            color: #5d4037;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+        
+        .youth-message {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 15px;
+            border-radius: 15px;
+            margin: 15px 0;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .youth-title {
+            color: #1976d2;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        /* Media queries para diferentes tamaños de pantalla */
+        @media (min-width: 480px) {
+            .flower-gallery {
+                flex-direction: row;
+                justify-content: space-around;
+            }
+            
+            .flower-item {
+                flex-direction: column;
+                width: 30%;
+            }
+            
+            .flower-name {
+                text-align: center;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            body {
+                padding: 20px;
+            }
+            
+            .horizontal-container {
+                flex-direction: row;
+                max-width: 95%;
+                min-height: auto;
+            }
+            
+            .left-panel, .right-panel {
+                flex: 1;
+                padding: 30px;
+            }
+            
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .flower-gallery {
+                flex-direction: row;
+            }
+            
+            .flower-item {
+                width: 150px;
+            }
+            
+            button {
+                width: auto;
+            }
+            
+            .bee, .butterfly {
+                display: block;
+                position: absolute;
+                animation: simple-fly 15s infinite linear;
+                font-size: 1.2rem;
+            }
+            
+            @keyframes simple-fly {
+                0% { transform: translate(0, 0); }
+                25% { transform: translate(50px, 30px); }
+                50% { transform: translate(100px, 10px); }
+                75% { transform: translate(50px, 40px); }
+                100% { transform: translate(0, 0); }
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .horizontal-container {
+                max-width: 1200px;
+            }
+            
+            h1 {
+                font-size: 3.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.5rem;
+            }
+            
+            .message {
+                font-size: 1.1rem;
+            }
+            
+            .bee, .butterfly {
+                font-size: 1.5rem;
+                animation: bee-fly 15s infinite linear;
+            }
+            
+            @keyframes bee-fly {
+                0% { transform: translate(0, 0) rotate(0deg); }
+                25% { transform: translate(200px, 150px) rotate(90deg); }
+                50% { transform: translate(400px, 50px) rotate(180deg); }
+                75% { transform: translate(200px, 200px) rotate(270deg); }
+                100% { transform: translate(0, 0) rotate(360deg); }
+            }
+        }
+        
+        /* Optimizaciones específicas para móviles muy pequeños */
+        @media (max-width: 360px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .message {
+                font-size: 0.9rem;
+            }
+            
+            .spring-element {
+                font-size: 1.5rem;
+            }
+            
+            .flower-icon {
+                font-size: 30px;
+            }
+            
+            .flower-name {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="spring-background">
+        <div class="sun"></div>
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="bee">🐝</div>
+        <div class="butterfly">🦋</div>
+    </div>
+
+    <div class="horizontal-container">
+        <div class="left-panel">
+            <div class="header">
+                <h1>¡Feliz Día de la Primavera y la Juventud!</h1>
+                <p class="subtitle">Celebrando la renovación y la energía juvenil</p>
+                <p class="date">23 de septiembre</p>
+            </div>
+            
+            <div class="spring-elements">
+                <div class="spring-element">🌸</div>
+                <div class="spring-element">🌼</div>
+                <div class="spring-element">🌷</div>
+                <div class="spring-element">🌻</div>
+            </div>
+            
+            <div class="message-container">
+                <p class="message">
+                    La primavera no solo trae flores y colores, sino también la promesa de nuevos comienzos. Así como la naturaleza se renueva, la juventud representa la energía para transformar el mundo. 
+                    <br><br>
+                    En este día especial, celebramos la belleza de florecer y la fuerza de soñar. Que cada amanecer te encuentre con la determinación de una flor que busca la luz.
+                </p>
+                <div class="signature">- Jokabel</div>
+            </div>
+            
+            <div class="youth-message">
+                <div class="youth-title">Mensaje para la Juventud</div>
+                <p>Eres la energía que mueve al mundo, la esperanza de un mañana mejor. ¡Brilla con la intensidad del sol primaveral!</p>
+            </div>
+            
+            <div class="spring-quote">
+                "La primavera llega siempre, a su tiempo, sin prisa pero sin pausa, recordándonos que después del invierno más frío, siempre vuelve la vida." - Anónimo
+            </div>
+        </div>
+        
+        <div class="right-panel">
+            <div class="flower-gallery">
+                <div class="flower-item" onclick="showFlowers('margarita')">
+                    <div class="flower-icon">🌼</div>
+                    <div class="flower-name">Margarita</div>
+                </div>
+                <div class="flower-item" onclick="showFlowers('girasol')">
+                    <div class="flower-icon">🌻</div>
+                    <div class="flower-name">Girasol</div>
+                </div>
+                <div class="flower-item" onclick="showFlowers('ramo')">
+                    <div class="flower-icon">💐</div>
+                    <div class="flower-name">Ramo Especial</div>
+                </div>
+            </div>
+            
+            <div class="special-flower-display" id="flowerDisplay">
+                <p class="default-message">Selecciona una flor para recibir tu ramo primaveral</p>
+            </div>
+            
+            <div class="interactive-section">
+                <button id="showMessageBtn">Mensaje Especial de Primavera</button>
+                <div id="hiddenMessage" class="hidden-message">
+                    <p>Que esta primavera te traiga la alegría de las flores, la frescura de la brisa y la esperanza de nuevos comienzos. ¡Feliz día!</p>
+                </div>
+            </div>
+            
+            <div class="spring-quote">
+                "La juventud es el momento de estudiar la sabiduría; la vejez, el de practicarla." - Jean-Jacques Rousseau
+            </div>
+            
+            <div class="footer">
+                <p>Celebrando la primavera y la energía de la juventud - 23 de septiembre - De parte de Jokabel</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const showMessageBtn = document.getElementById('showMessageBtn');
+            const hiddenMessage = document.getElementById('hiddenMessage');
+            
+            showMessageBtn.addEventListener('click', function() {
+                if (hiddenMessage.style.display === 'block') {
+                    hiddenMessage.style.display = 'none';
+                    showMessageBtn.textContent = 'Mensaje Especial de Primavera';
+                } else {
+                    hiddenMessage.style.display = 'block';
+                    showMessageBtn.textContent = 'Ocultar Mensaje';
+                }
+            });
+            
+            // Solo crear elementos voladores en pantallas más grandes
+            if (window.innerWidth >= 768) {
+                for (let i = 0; i < 3; i++) {
+                    createFlyingElement('bee', '🐝', 'simple-fly');
+                    createFlyingElement('butterfly', '🦋', 'simple-fly');
+                }
+            }
+            
+            function createFlyingElement(className, emoji, animation) {
+                const element = document.createElement('div');
+                element.className = className;
+                element.innerHTML = emoji;
+                element.style.fontSize = (className === 'bee') ? '1.2rem' : '1.5rem';
+                element.style.left = Math.random() * 90 + '%';
+                element.style.top = Math.random() * 90 + '%';
+                element.style.animation = `${animation} ${15 + Math.random() * 20}s infinite linear`;
+                element.style.animationDelay = Math.random() * 10 + 's';
+                document.querySelector('.spring-background').appendChild(element);
+            }
+            
+            // Reducir la frecuencia de creación de pétalos en móviles
+            const petalInterval = window.innerWidth < 768 ? 800 : 400;
+            
+            function createPetal() {
+                // Solo crear pétalos si no estamos en un móvil muy pequeño
+                if (window.innerWidth < 360) return;
+                
+                const petals = ['🌸', '🌼', '🌷', '🌺', '💐', '🌻'];
+                const petal = document.createElement('div');
+                petal.innerHTML = petals[Math.floor(Math.random() * petals.length)];
+                petal.style.position = 'fixed';
+                petal.style.top = '-50px';
+                petal.style.fontSize = (Math.random() * 15 + 10) + 'px';
+                petal.style.left = Math.random() * window.innerWidth + 'px';
+                petal.style.opacity = Math.random() * 0.5 + 0.3;
+                petal.style.pointerEvents = 'none';
+                petal.style.zIndex = '0';
+                document.body.appendChild(petal);
+                
+                const animationDuration = Math.random() * 5 + 5;
+                
+                petal.animate([
+                    { transform: `translate(0, 0) rotate(0deg)` },
+                    { transform: `translate(${Math.random() * 100 - 50}px, ${window.innerHeight}px) rotate(${Math.random() * 360}deg)` }
+                ], {
+                    duration: animationDuration * 1000,
+                    easing: 'cubic-bezier(0.4, 0.0, 0.2, 1)'
+                });
+                
+                setTimeout(() => {
+                    if (document.body.contains(petal)) {
+                        document.body.removeChild(petal);
+                    }
+                }, animationDuration * 1000);
+            }
+            
+            setInterval(createPetal, petalInterval);
+            
+            setTimeout(() => {
+                alert("¡Feliz Día de la Primavera y la Juventud! 🌸🌼 Que este día esté lleno de alegría, flores y energía positiva.");
+            }, 1000);
+        });
+        
+        function showFlowers(type) {
+            const display = document.getElementById('flowerDisplay');
+            display.innerHTML = '';
+            
+            let flowerHTML = '';
+            let message = '';
+            
+            switch(type) {
+                case 'margarita':
+                    flowerHTML = '<div class="flower-bouquet">🌼🌼🌼<br>🌼🌼🌼<br>🌼🌼🌼</div>';
+                    message = 'Margaritas para la pureza y la sencillez que hacen del mundo un lugar mejor.';
+                    break;
+                case 'girasol':
+                    flowerHTML = '<div class="flower-bouquet">🌻🌻🌻<br>🌻🌻🌻<br>🌻🌻🌻</div>';
+                    message = 'Girasoles que siguen la luz, como la juventud que busca siempre el camino hacia adelante.';
+                    break;
+                case 'ramo':
+                    flowerHTML = '<div class="flower-bouquet">💐<br>🌹🌼🌻<br>🌸🌺🌷</div>';
+                    message = 'Un ramo primaveral con todo el cariño para celebrar este día especial.';
+                    break;
+            }
+            
+            display.innerHTML = flowerHTML + '<p class="bouquet-message">' + message + '</p>';
+            
+            createSpringConfetti();
+        }
+        
+        function createSpringConfetti() {
+            // Reducir la cantidad de confeti en móviles
+            const confettiCount = window.innerWidth < 768 ? 15 : 30;
+            
+            const springElements = ['🌸', '🌼', '🌷', '🌻', '🌺', '💐', '🦋', '🐝'];
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.innerHTML = springElements[Math.floor(Math.random() * springElements.length)];
+                confetti.style.position = 'fixed';
+                confetti.style.fontSize = (Math.random() * 15 + 10) + 'px';
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.top = '-50px';
+                confetti.style.zIndex = '9999';
+                confetti.style.opacity = '0.8';
+                confetti.style.pointerEvents = 'none';
+                document.body.appendChild(confetti);
+                
+                const animationDuration = Math.random() * 3 + 2;
+                
+                confetti.animate([
+                    { transform: `translate(0, 0) rotate(0deg)` },
+                    { transform: `translate(${Math.random() * 200 - 100}px, ${window.innerHeight}px) rotate(${Math.random() * 720}deg)` }
+                ], {
+                    duration: animationDuration * 1000,
+                    easing: 'cubic-bezier(0.2, 0.5, 0.8, 1)'
+                });
+                
+                setTimeout(() => {
+                    if (document.body.contains(confetti)) {
+                        document.body.removeChild(confetti);
+                    }
+                }, animationDuration * 1000);
+            }
+        }
+    </script>
+</body>
+</html>
